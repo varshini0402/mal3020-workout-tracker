@@ -1,0 +1,33 @@
+services:
+  mongo:
+    image: mongo:7
+
+  api:
+    image: ghcr.io/varshini0402/mal3020-workout-tracker-api:${TAG}
+    ports:
+      - "3000:3000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/workouts
+      WS_URL: http://websocket:4000
+      JWT_SECRET: dev-secret-change-me
+      INTERNAL_KEY: dev-internal-key
+      ADMIN_EMAIL: admin@test.com
+      ADMIN_PASSWORD: admin1234
+    depends_on:
+      - mongo
+      - websocket
+
+  websocket:
+    image: ghcr.io/varshini0402/mal3020-workout-tracker-websocket:${TAG}
+    ports:
+      - "4000:4000"
+    environment:
+      JWT_SECRET: dev-secret-change-me
+      INTERNAL_KEY: dev-internal-key
+
+  frontend:
+    image: ghcr.io/varshini0402/mal3020-workout-tracker-frontend:${TAG}
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
