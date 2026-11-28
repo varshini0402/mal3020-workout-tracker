@@ -20,5 +20,3 @@ export async function request(path, { method = 'GET', body, token } = {}) {
   if (!res.ok) throw new Error(data.error || 'Request failed');
   return data;
 }
-
-const unusedDemo = 1;
