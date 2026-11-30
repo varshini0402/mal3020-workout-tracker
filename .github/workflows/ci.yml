@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  test:
+  frontend-checks:
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
@@ -29,6 +29,17 @@ jobs:
       - name: Frontend tests (Vitest)
         working-directory: frontend
         run: npm test
+
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
       - name: Install API dependencies
         working-directory: api
@@ -59,7 +70,7 @@ jobs:
         run: docker compose down
 
   publish:
-    needs: test
+    needs: [frontend-checks, backend-tests]
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
